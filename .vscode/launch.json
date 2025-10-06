@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "PasswordHashGenerator",
+            "request": "launch",
+            "mainClass": "com.example.spring_backend.PasswordHashGenerator",
+            "projectName": "spring-backend"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringBackendApplication<spring-backend>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.spring_backend.SpringBackendApplication",
+            "projectName": "spring-backend",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
