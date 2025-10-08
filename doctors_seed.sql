@@ -1,7 +1,6 @@
--- Καθαρίζουμε πρώτα τον πίνακα και μηδενίζουμε τα IDs
 TRUNCATE TABLE doctor RESTART IDENTITY CASCADE;
 
--- Εισαγωγή γιατρών
+
 INSERT INTO doctor (name, specialty, location, image, fees, degree, experience, about) VALUES
 ('Dr. Richard Roe', 'Neurologist', 'Athens', '/doctors/doc1.png', '50$', 'MBBS', '10 years',
  'Dr. Roe is a neurologist with 10 years of experience, specializing in brain and nervous system disorders.'),
@@ -47,4 +46,3 @@ INSERT INTO doctor (name, specialty, location, image, fees, degree, experience, 
 
 ('Dr. Vasilis Karalis', 'Neurologist', 'Larissa', '/doctors/doc15.png', '85$', 'MBBS', '22 years',
  'Dr. Karalis is a leading expert in neurology with a focus on patient-centered care.');
--- Μπορείτε να προσθέσετε περισσότερες εγγραφές ανάλογα με τις ανάγκες σας
