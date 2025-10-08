@@ -27,7 +27,7 @@ public class AppointmentController {
         this.userRepo = userRepo;
     }
 
-    // ✅ Δημιουργία ραντεβού
+    
     @PostMapping("/appointments")
     public ResponseEntity<?> create(@RequestBody Appointment req, Principal principal) {
         System.out.println("📌 [AppointmentController] Booking request: " + req + " by user: " + principal);
@@ -46,11 +46,11 @@ public class AppointmentController {
 
         var user = userOpt.get();
 
-        // Καταχώριση στοιχείων χρήστη
+        
         req.setPatientName(email);
         req.setUserId(user.getId());
 
-        // Συμπλήρωση ονόματος γιατρού αν λείπει
+        
         if (req.getDoctorId() != null && (req.getDoctorName() == null || req.getDoctorName().isBlank())) {
             doctorRepo.findById(req.getDoctorId()).ifPresent(d -> req.setDoctorName(d.getName()));
         }
