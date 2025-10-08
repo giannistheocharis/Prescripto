@@ -18,11 +18,11 @@ export const registerApi = (name, email, password) =>
 
 
 
-// Generic helper με αυτόματο Authorization
+
 export const apiFetch = async (path, { method = 'GET', body, token } = {}) => {
   const headers = { 'Content-Type': 'application/json' };
 
-  // Αν δεν δώσω token, πάρε το από το localStorage
+  
   const jwt = token || localStorage.getItem("token");
   if (jwt) headers.Authorization = `Bearer ${jwt}`;
 
@@ -45,7 +45,7 @@ export const apiFetch = async (path, { method = 'GET', body, token } = {}) => {
 };
 
 
-// ---- High level helpers ----
+
 export const loginApi = (email, password) =>
   apiFetch('/auth/login', { method: 'POST', body: { email, password } });
 

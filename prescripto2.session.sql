@@ -1,1 +1,1 @@
-SELECT * FROM appointments;
+SELECT * from users;

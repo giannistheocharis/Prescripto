@@ -19,7 +19,7 @@ const MyProfile = () => {
   if (!userData) return <div className='p-6'>Loading…</div>;
 
 
-  // 🔹 Fetch user από backend
+  
   useEffect(() => {
     const token = localStorage.getItem("token");
     const userId = localStorage.getItem("userId");
@@ -63,7 +63,6 @@ const MyProfile = () => {
       .catch(error => console.error('Error fetching user data:', error));
   }, []);
 
-  // 🔹 Save changes (PUT)
  const handleSave = async () => {
   try {
     const res = await fetch(`http://localhost:8080/api/users/${userId}`, {
@@ -115,7 +114,6 @@ const MyProfile = () => {
 
       <hr className='bg-zinc-400 h-[1px] border-none' />
 
-      {/* CONTACT INFO */}
       <div>
         <p className='text-neutral-500 underline mt-3'>CONTACT INFORMATION</p>
         <div className='grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700'>
@@ -172,7 +170,7 @@ const MyProfile = () => {
         </div>
       </div>
 
-      {/* BASIC INFO */}
+      
       <div>
         <p className='text-neutral-500 underline mt-3'>BASIC INFORMATION</p>
         <div className='grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700'>
@@ -204,7 +202,7 @@ const MyProfile = () => {
         </div>
       </div>
 
-      {/* BUTTONS */}
+      
       <div className='mt-10'>
         {isEdit ? (
           <button

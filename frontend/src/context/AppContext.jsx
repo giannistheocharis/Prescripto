@@ -1,20 +1,20 @@
 import { createContext, useEffect, useState } from 'react';
-import { API } from '../Api';              // έχεις ήδη αυτό το import στο project
+import { API } from '../Api';              
 
 export const AppContext = createContext();
 
 export default function AppContextProvider({ children }) {
-  // ===== Doctors =====
+  
   const [doctors, setDoctors] = useState([]);
 
-  // ===== Auth =====
+  
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
 
-  // νόμισμα όπως πριν
+  
   const currencySymbol = '€';
 
-  // 1) Φόρτωσε token/user από localStorage όταν ανοίγει το app
+  
   useEffect(() => {
     const t = localStorage.getItem('token');
     const u = localStorage.getItem('user');
@@ -24,7 +24,7 @@ export default function AppContextProvider({ children }) {
     }
   }, []);
 
-  // 2) Φέρε γιατρούς από API (όπως είχες)
+ 
   useEffect(() => {
     (async () => {
       try {
@@ -37,10 +37,9 @@ export default function AppContextProvider({ children }) {
         console.error('Failed to fetch doctors:', e);
       }
     })();
-  }, [token]); // αν αλλάξει το token, ξαναφορτώνει (πχ αν κάνεις login)
+  }, [token]); 
 
-  // 3) Κλήση login προς backend -> αποθήκευση token/user
-  //    Προσαρμόζεις το endpoint αν είναι διαφορετικό στο backend σου.
+ 
   const login = async (email, password) => {
     const res = await fetch(API.login, {
       method: 'POST',
@@ -53,7 +52,6 @@ export default function AppContextProvider({ children }) {
       throw new Error(msg || 'Login failed');
     }
 
-    // Περιμένουμε να επιστρέψει { token, user: {id, name, email, ...} }
     const data = await res.json();
 
     setToken(data.token);
@@ -64,7 +62,6 @@ export default function AppContextProvider({ children }) {
     return data;
   };
 
-  // 4) Logout -> καθάρισμα state & storage
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -72,7 +69,6 @@ export default function AppContextProvider({ children }) {
     localStorage.removeItem('user');
   };
 
-  // 5) Wrapper γύρω από fetch που προσθέτει αυτόματα το Authorization header
   const authFetch = (url, opts = {}) => {
     const headers = {
       'Content-Type': 'application/json',

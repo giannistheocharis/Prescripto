@@ -8,9 +8,9 @@ import Contact from './pages/Contact';
 import MyProfile from './pages/MyProfile';
 import MyAppointments from './pages/MyAppointments';
 import Appointment from './pages/Appointment';
-import Navbar from "./components/Navbar.jsx"; // ή "./components/Navbar"
+import Navbar from "./components/Navbar.jsx"; 
 import './App.css';
-import Footer from './components/Footer.jsx'; // ή "./components/Footer"
+import Footer from './components/Footer.jsx'; 
 import '../src/index.css'
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Register from './pages/Register.jsx';

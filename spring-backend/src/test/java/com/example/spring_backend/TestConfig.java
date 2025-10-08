@@ -8,7 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @TestConfiguration
 public class TestConfig {
 
-    // Mock both CommandLineRunners by name
+    
     @MockBean(name = "seed")
     CommandLineRunner mockSeed;
 

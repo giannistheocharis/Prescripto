@@ -8,7 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/doctors")
-@CrossOrigin(origins = "http://localhost:5173") // για το frontend vite
+@CrossOrigin(origins = "http://localhost:5173") 
 public class DoctorController {
 
     private final DoctorRepository repo;

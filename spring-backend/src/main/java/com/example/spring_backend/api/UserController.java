@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173") // frontend
+@CrossOrigin(origins = "http://localhost:5173") 
 public class UserController {
     private final UserRepository userRepository;
 

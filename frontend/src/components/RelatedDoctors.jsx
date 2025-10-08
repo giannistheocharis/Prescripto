@@ -13,7 +13,7 @@ const RelatedDoctors = ({ speciality, docId }) => {
   useEffect(() => {
     if (!doctors?.length) { setRelDocs([]); return; }
 
-    const currentSpec = speciality ?? ''; // έρχεται ήδη normalized από Appointment
+    const currentSpec = speciality ?? ''; 
     const sameId = (a, b) => String(a ?? '') === String(b ?? '');
 
     const list = doctors

@@ -32,7 +32,6 @@ public class AppointmentControllerTest {
         appointmentRepo.deleteAll();
         userRepo.deleteAll();
 
-        // Δημιουργούμε χρήστη που αντιστοιχεί στο token
         User u = new User();
         u.setName("Test User");
         u.setEmail("user@test.com");

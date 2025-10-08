@@ -70,7 +70,7 @@ public class AppointmentController {
         return ResponseEntity.ok(Map.of("ok", true, "id", saved.getId()));
     }
 
-    // ✅ Εμφάνιση ραντεβού χρήστη
+    
     @GetMapping("/appointments")
     public ResponseEntity<?> getAppointments(Principal principal) {
         if (principal == null) {
@@ -92,7 +92,7 @@ public class AppointmentController {
         return ResponseEntity.ok(appointments);
     }
 
-    // ✅ Διαγραφή ραντεβού (προαιρετικά για testing)
+    
     @DeleteMapping("/appointments/{id}")
     public ResponseEntity<?> deleteAppointment(@PathVariable Long id, Principal principal) {
         if (principal == null) {

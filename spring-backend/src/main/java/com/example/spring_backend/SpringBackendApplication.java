@@ -1,7 +1,5 @@
 package com.example.spring_backend;
-
 import java.util.List;
-
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,18 +7,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.access.method.P;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import com.example.spring_backend.model.Doctor;
 import com.example.spring_backend.repo.DoctorRepository;
 import com.example.spring_backend.repo.UserRepository;
-import com.example.spring_backend.model.User; // Adjust the package as needed
+import com.example.spring_backend.model.User; 
 
 @SpringBootApplication
 public class SpringBackendApplication {
-
   public static void main(String[] args) {
     SpringApplication.run(SpringBackendApplication.class, args);
   }
@@ -30,11 +25,10 @@ CommandLineRunner seedUsers(UserRepository repo, PasswordEncoder pe, JdbcTemplat
     return args -> {
         repo.deleteAll();
 
-        // PostgreSQL
+        
         jdbc.execute("ALTER SEQUENCE users_id_seq RESTART WITH 1");
 
-        // MySQL
-        // jdbc.execute("ALTER TABLE users AUTO_INCREMENT = 1");
+        
 
         repo.saveAll(List.of(
             mk("alice@example.com","alice","pass123"),
@@ -43,7 +37,6 @@ CommandLineRunner seedUsers(UserRepository repo, PasswordEncoder pe, JdbcTemplat
         ));
     };
 }
-
 private User mk(String email, String name, String raw) {
   User u = new User();
   u.setEmail(email); u.setName(name);
@@ -51,13 +44,6 @@ private User mk(String email, String name, String raw) {
   u.setRole("USER");
   return u;
 }
-
-
-
-
-
-
-
 @Profile("!test")
 @Query("DELETE FROM Doctor d WHERE d.id > 0")
  @Bean

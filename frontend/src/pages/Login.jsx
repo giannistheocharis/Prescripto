@@ -16,14 +16,12 @@ const Login = () => {
       const res = await registerApi(name, email, password);
       console.log("REGISTER SUCCESS:", res);
       alert("Account created successfully!");
-      setState('Login'); // Μετά τη δημιουργία χρήστη, γυρνάει στο login
+      setState('Login'); 
       return;
     }
-
-    // 🔹 Login logic
     const data = await loginApi(email, password);
     console.log("🔹 FULL loginApi response:", data);
-
+    
     if (!data || !data.token) {
       alert("No response from server");
       return;
@@ -40,8 +38,6 @@ const Login = () => {
     alert("Something went wrong");
   }
 };
-
-
   return (
     <form className='min-h-[80vh] flex items-center'>
       <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5E5E5E] text-sm shadow-lg'>
@@ -62,7 +58,6 @@ const Login = () => {
             />
           </div>
         )}
-
         <div className='w-full'>
           <p className='text-left'>Email</p>
           <input
@@ -83,7 +78,6 @@ const Login = () => {
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
-
         <button
           className='bg-[#2563EB] text-white rounded w-full p-2 mt-1'
           onClick={onSubmitHandler}

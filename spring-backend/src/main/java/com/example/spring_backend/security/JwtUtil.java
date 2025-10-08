@@ -9,7 +9,6 @@ import java.util.Date;
 import java.util.Map;
 
 public class JwtUtil {
-  // Βάλε το σε env/props στην πράξη
   private static final String SECRET = "super-secret-key-32bytes-min-super-secret-123456";
   private static final Key KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
   private static final long EXP = 1000 * 60 * 60 * 24; // 1 μέρα

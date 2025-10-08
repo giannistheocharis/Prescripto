@@ -43,7 +43,7 @@ const Doctors = () => {
           Filters
         </button>
 
-        {/* Filters */}
+        
         <div className={`flex flex-col gap-4 text-sm text-gray-600 ${showFilter ? 'flex' : 'hidden sm:flex'}`}>
           <p onClick={() => navigate('/doctors/General Physician')} className={`cursor-pointer border p-2 rounded ${speciality === 'General Physician' ? 'bg-indigo-100 text-black' : ''}`}>General Physician</p>
           <p onClick={() => navigate('/doctors/Gynecologist')} className={`cursor-pointer border p-2 rounded ${speciality === 'Gynecologist' ? 'bg-indigo-100 text-black' : ''}`}>Gynecologist</p>
@@ -53,7 +53,6 @@ const Doctors = () => {
           <p onClick={() => navigate('/doctors/Gastroenterologist')} className={`cursor-pointer border p-2 rounded ${speciality === 'Gastroenterologist' ? 'bg-indigo-100 text-black' : ''}`}>Gastroenterologist</p>
         </div>
 
-        {/* Doctors Grid */}
         <div className="w-full grid grid-cols-auto gap-4 gap-y-6"> 
           {filterDoc.map((item) => (
             <div
@@ -61,7 +60,7 @@ const Doctors = () => {
               onClick={() => navigate(`/appointment/${item.id}`)}
               className="border border-blue-200 rounded-xl overflow-hidden cursor-pointer hover:translate-y-[-10px] transition-all duration-500"
             >
-              {/* Εδώ πλέον ΔΕΝ βάζουμε mapping με id, αλλά κατευθείαν το item.image */}
+              
               <img
                 className="bg-blue-50 w-full h-40 object-cover"
                 src={`http://localhost:8080${item.image}`}
